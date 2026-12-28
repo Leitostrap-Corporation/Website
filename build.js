@@ -11,10 +11,10 @@ const path = require("path");
    Links — replace with your real URLs
    --------------------------------------------------------- */
 const LINKS = {
-  download: "https://github.com/Leitostrap-Corporation/Injector/releases/download/V8.0.0/Leitostrap.exe",
+  download: "https://github.com/Leitostrap-Corporation/Leitostrap/releases/download/V8.0.0/Leitostrap.exe",
   discord: "https://discord.gg/s6fmYDYRGS",
   github: "https://github.com/Leitostrap-Corporation",
-  injectorRepo: "https://github.com/Leitostrap-Corporation/Injector",
+  injectorRepo: "https://github.com/Leitostrap-Corporation/Leitostrap",
   youtube: "https://www.youtube.com/@leitostrap",
   version: "V8.0.0",
   date: "December 2026",
@@ -442,7 +442,7 @@ ${TOUR_HTML}
 /* ---------- Products / Download ---------- */
 const DL_VERSION = "V8.0.0";
 const DL_URL =
-  `https://github.com/Leitostrap-Corporation/Injector/releases/download/${DL_VERSION}/Leitostrap.exe`;
+  `https://github.com/Leitostrap-Corporation/Leitostrap/releases/download/${DL_VERSION}/Leitostrap.exe`;
 
 pages.push({
   slug: "download",
@@ -566,7 +566,7 @@ const FAQ_BLOCK = `    <section class="section" id="faq">
 
           <div class="acc-item reveal">
             <button class="acc-btn" aria-expanded="false">Is it safe to use?<span class="sign">${L("plus")}</span></button>
-            <div class="acc-panel"><div>The source is public on <a href="${LINKS.injectorRepo}" target="_blank" rel="noopener">Leitostrap-Corporation/Injector</a> and every release is published directly via GitHub Releases. The only memory access is on the Roblox process, to apply your FastFlags — see <a href="/documentation/#false-positives">Why false positives?</a> for the antivirus details.</div></div>
+            <div class="acc-panel"><div>The source is public on <a href="${LINKS.injectorRepo}" target="_blank" rel="noopener">Leitostrap-Corporation/Leitostrap</a> and every release is published directly via GitHub Releases. The only memory access is on the Roblox process, to apply your FastFlags — see <a href="/documentation/#false-positives">Why false positives?</a> for the antivirus details.</div></div>
           </div>
 
           <div class="acc-item reveal">
@@ -606,7 +606,7 @@ const FAQ_BLOCK = `    <section class="section" id="faq">
 
           <div class="acc-item reveal">
             <button class="acc-btn" aria-expanded="false">How do I update to the latest version?<span class="sign">${L("plus")}</span></button>
-            <div class="acc-panel"><div>Leitostrap V8.0.0 includes a built-in GitHub Releases auto-updater that checks <code>Leitostrap-Corporation/Injector</code> and updates in place automatically. You can also grab the latest <code>Leitostrap.exe</code> from the <a href="/download/">Download</a> page.</div></div>
+            <div class="acc-panel"><div>Leitostrap V8.0.0 includes a built-in GitHub Releases auto-updater that checks <code>Leitostrap-Corporation/Leitostrap</code> and updates in place automatically. You can also grab the latest <code>Leitostrap.exe</code> from the <a href="/download/">Download</a> page.</div></div>
           </div>
 
           <div class="acc-item reveal">
@@ -616,7 +616,7 @@ const FAQ_BLOCK = `    <section class="section" id="faq">
 
           <div class="acc-item reveal">
             <button class="acc-btn" aria-expanded="false">Can I contribute?<span class="sign">${L("plus")}</span></button>
-            <div class="acc-panel"><div>Absolutely. Star <a href="${LINKS.injectorRepo}" target="_blank" rel="noopener">Leitostrap-Corporation/Injector</a> on GitHub, open an issue, send a pull request, or share presets on <a href="/community/#fflags">Community FFlags</a> and Discord.</div></div>
+            <div class="acc-panel"><div>Absolutely. Star <a href="${LINKS.injectorRepo}" target="_blank" rel="noopener">Leitostrap-Corporation/Leitostrap</a> on GitHub, open an issue, send a pull request, or share presets on <a href="/community/#fflags">Community FFlags</a> and Discord.</div></div>
           </div>
         </div>
       </div>
@@ -865,7 +865,7 @@ ${wikiSection(
   "Overview",
   "What is Leitostrap?",
   `              <p><b>Leitostrap V8.0.0</b> is a next-generation Roblox FastFlags injector and customization suite built as a single-executable C# + WebView2 application. It customizes and optimizes how Roblox runs <i>on your machine</i> — changing engine settings (FastFlags), live overlays, and visual mods without modifying gameplay for other players.</p>
-              <p>The project is open-source on <a href="${LINKS.injectorRepo}" target="_blank" rel="noopener">GitHub (Leitostrap-Corporation/Injector)</a>, ships with an automatic GitHub Releases updater, and integrates with <a href="/community/#fflags">Community FFlags</a>.</p>
+              <p>The project is open-source on <a href="${LINKS.injectorRepo}" target="_blank" rel="noopener">GitHub (Leitostrap-Corporation/Leitostrap)</a>, ships with an automatic GitHub Releases updater, and integrates with <a href="/community/#fflags">Community FFlags</a>.</p>
 
               <h3>Core suite (V8.0.0)</h3>
               <ul class="spec-list">
@@ -966,7 +966,7 @@ ${wikiSection(
 
               <h3>3. Network requests the app makes</h3>
               <ul class="spec-list">
-                <li><span>GitHub</span><span>checks <code>Leitostrap-Corporation/Injector</code> for auto-updates and downloads live <code>FFlags.hpp</code> offsets</span></li>
+                <li><span>GitHub</span><span>checks <code>Leitostrap-Corporation/Leitostrap</code> for auto-updates and downloads live <code>FFlags.hpp</code> offsets</span></li>
                 <li><span>Supabase (Optional Cloud Sync)</span><span>if you sign in with Discord OAuth2, persists usage time, FFlags imported, candies, unlocked frames/effects, and 24h missions for the Global Top 100 Leaderboard</span></li>
                 <li><span>Discord (Optional)</span><span>local IPC for Rich Presence showing your active section or Roblox game</span></li>
               </ul>
