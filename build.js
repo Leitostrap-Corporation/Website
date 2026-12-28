@@ -238,12 +238,14 @@ const OG_DESC =
   "An app built for Roblox, featuring customization and optimization&#10;Everything you can imagine doing in Roblox, you can do with Leitostrap.";
 const OG_IMAGE = `${SITE_URL}/This-is-Leitostrap.png?v=${BUILD_ID}`;
 
-function shell(page) {
-  const prefix = page.slug ? "../" : "./";
-  const url = page.slug ? "/" + page.slug + "/" : "/";
+function shell(page, langCode, extraDepth) {
+  const depth = (page.slug ? 1 : 0) + (extraDepth || 0);
+  const prefix = depth === 0 ? "./" : "../".repeat(depth);
+  const langPrefix = langCode ? "/" + langCode : "";
+  const url = langPrefix + (page.slug ? "/" + page.slug + "/" : "/");
 
   const rawHtml = `<!DOCTYPE html>
-<html lang="en">
+<html lang="${langCode || "en"}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -283,7 +285,9 @@ ${footer(prefix)}
 </body>
 </html>
 `;
-  return rawHtml.replace(/(href|src)="\/(?!\/)/g, `$1="${prefix}`);
+  return rawHtml.replace(/(href|src)="\/(?!\/)/g, (m, attr) => {
+    return `${attr}="${prefix}`;
+  });
 }
 
 /* ---------------------------------------------------------
@@ -1265,11 +1269,30 @@ pages.push({
 /* ---------------------------------------------------------
    Write files
    --------------------------------------------------------- */
+const LANGS = ["en", "es", "pt", "fr", "de"];
 for (const page of pages) {
   const dir = page.slug ? path.join(__dirname, page.slug) : __dirname;
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), shell(page), "utf8");
+  fs.writeFileSync(path.join(dir, "index.html"), shell(page, "", 0), "utf8");
   console.log("written:", page.slug ? page.slug + "/index.html" : "index.html");
+
+  for (const lang of LANGS) {
+    const langDir = page.slug ? path.join(__dirname, lang, page.slug) : path.join(__dirname, lang);
+    fs.mkdirSync(langDir, { recursive: true });
+    let html = shell(page, lang, 1);
+    // Keep internal page links inside the current language folder
+    const pagePrefix = page.slug ? "../" : "./";
+    html = html.replace(
+      /(<a\b[^>]*\bhref=")(\.\.?\/)([^"]*)/g,
+      (m, before, rel, rest) => {
+        if (/^(css|js|preview|logos|assets|Leitostrap|This-is-Leitostrap)/.test(rest)) {
+          return m;
+        }
+        return `${before}${pagePrefix}${rest}`;
+      }
+    );
+    fs.writeFileSync(path.join(langDir, "index.html"), html, "utf8");
+  }
 }
 
-console.log("done —", pages.length, "pages");
+console.log("done —", pages.length, "pages x", LANGS.length + 1, "routes");

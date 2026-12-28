@@ -1319,16 +1319,24 @@
     el.textContent = "WINDOWS APP";
   })();
 
-  /* ---------- Multi-language auto-translation (?lang=en|es|pt|fr|de) ---------- */
+  /* ---------- Multi-language auto-translation (/en, /es, /pt, /fr, /de) ---------- */
   (function () {
     var SUPPORTED = ["en", "es", "pt", "fr", "de"];
-    var urlParams = new URLSearchParams(location.search);
-    var qLang = (urlParams.get("lang") || "").toLowerCase();
-    var pathMatch = location.pathname.match(/^\/(en|es|pt|fr|de)(?=\/|$)/);
+    var segMatch = location.pathname.match(/^(.*?)(\/(en|es|pt|fr|de))(\/.*|$)/);
+    var siteBase = "";
+    var iconEl = document.querySelector('link[rel="icon"]');
+    if (iconEl) {
+      try {
+        var resolved = new URL(iconEl.getAttribute("href"), location.href).pathname;
+        siteBase = resolved.replace(/\/Leitostrap\.ico$/, "");
+      } catch (e) {}
+    }
+    var relPath = location.pathname.indexOf(siteBase) === 0 ? location.pathname.slice(siteBase.length) : location.pathname;
+    var pathMatch = relPath.match(/^\/(en|es|pt|fr|de)(?=\/|$)/);
     var saved = "";
     try { saved = localStorage.getItem("leito_lang") || ""; } catch (e) {}
     var navLang = (navigator.language || "en").slice(0, 2).toLowerCase();
-    var lang = SUPPORTED.indexOf(qLang) >= 0 ? qLang : (pathMatch ? pathMatch[1] : (SUPPORTED.indexOf(saved) >= 0 ? saved : (SUPPORTED.indexOf(navLang) >= 0 ? navLang : "en")));
+    var lang = pathMatch ? pathMatch[1] : (SUPPORTED.indexOf(saved) >= 0 ? saved : (SUPPORTED.indexOf(navLang) >= 0 ? navLang : "en"));
 
     var DICT = {
       es: {
@@ -1475,12 +1483,9 @@
       sel.addEventListener("change", function () {
         var next = sel.value;
         try { localStorage.setItem("leito_lang", next); } catch (e) {}
-        var params = new URLSearchParams(location.search);
-        if (next === "en") params.delete("lang");
-        else params.set("lang", next);
-        var qs = params.toString();
-        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
-        location.reload();
+        var cleanRel = relPath.replace(/^\/(en|es|pt|fr|de)(?=\/|$)/, "") || "/";
+        if (cleanRel.charAt(0) !== "/") cleanRel = "/" + cleanRel;
+        location.pathname = siteBase + "/" + next + cleanRel;
       });
       wrap.appendChild(sel);
       navSocial.appendChild(wrap);
