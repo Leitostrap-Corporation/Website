@@ -1,0 +1,10 @@
+# Logs & temp server artifacts
+server.log
+server.pid
+.server.pid
+server.zip
+build.out
+guide.zip
+.freebuff/
+.env
+.env.*
