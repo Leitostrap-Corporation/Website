@@ -11,7 +11,7 @@ const path = require("path");
    Links — replace with your real URLs
    --------------------------------------------------------- */
 const LINKS = {
-  download: "https://github.com/Leitostrap-Corporation/Leitostrap/releases/download/V8.0.0/Leitostrap.exe",
+  download: "https://github.com/Leitostrap-Corporation/Leitostrap/releases/latest/download/Leitostrap.exe",
   discord: "https://discord.gg/s6fmYDYRGS",
   github: "https://github.com/Leitostrap-Corporation",
   injectorRepo: "https://github.com/Leitostrap-Corporation/Leitostrap",
@@ -440,7 +440,7 @@ ${TOUR_HTML}
 });
 
 /* ---------- Products / Download ---------- */
-const DL_VERSION = "V8.0.0";
+const DL_VERSION = "latest";
 const DL_URL =
   `https://github.com/Leitostrap-Corporation/Leitostrap/releases/download/${DL_VERSION}/Leitostrap.exe`;
 
